@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111827;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.App {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+  background-color: #1f2937;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+label {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 8px;
+  border: 1px solid #4b5563;
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #60a5fa;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Submit Button */
+
+button {
+  border: none;
+  padding: 12px 25px;
+  font-size: 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button[type="submit"] {
+  background-color: #007bff;
+  color: white;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.App > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* PRODUCT CARD */
+
+.App > div:last-child > div {
+  background-color: #1f2937;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.App > div:last-child > div:hover {
+  transform: translateY(-5px);
+}
+
+/* PRODUCT IMAGE */
+
+.App img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* TITLE */
+
+.App h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* PRICE */
+
+.App h4 {
+  font-size: 20px;
+  color: #60a5fa;
+  margin-bottom: 10px;
+}
+
+/* DESCRIPTION */
+
+.App p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+/* DELETE BUTTON */
+
+button[type="button"] {
+  background-color: #e52424;
+  color: white;
+}
+
+button[type="button"]:hover {
+  background-color: #b91515;
+}
+
+.page-title {
+  color: #f9fafb;
+  margin-bottom: 22px;
+}
+
+form h2 {
+  margin-bottom: 8px;
+}
+
+.form-actions,
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-button {
+  background: #2563eb !important;
+}
+
+.edit-button:hover {
+  background: #1d4ed8 !important;
+}
+
+.cancel-button {
+  background: #4b5563 !important;
+}
+
+.cancel-button:hover {
+  background: #374151 !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablet */
+
+@media (max-width: 991px) {
+  .App > div:last-child {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .App {
+    width: 92%;
+    margin: 20px auto;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  .App > div:last-child {
+    grid-template-columns: 1fr;
+  }
+
+  .App h1 {
+    font-size: 22px;
+  }
+
+  label {
+    font-size: 16px;
+  }
+}
