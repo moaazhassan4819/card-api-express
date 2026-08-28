@@ -5,7 +5,7 @@ import "./App.css";
 
 function App() {
 
-  const baseUrl = process.env.REACT_APP_API_URL || "/api";
+  const baseUrl = "";
 
   const [allProducts, setAllProducts] = useState([]);
   const [editingProductId, setEditingProductId] = useState(null);

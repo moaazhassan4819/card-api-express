@@ -1,17 +1,147 @@
-import app from "./app.js";
+import express from "express";
+import cors from "cors";
 import path from "path";
 
-const PORT = Number(process.env.PORT) || 5000;
+const app = express();
+const PORT = 5000;
+
+let products = []; // TODO: Replace with Database
+
+app.use(cors());
+app.use(express.json());
+
+
+// ==================== GET ALL PRODUCTS ====================
+app.get("/products", (req, res) => {
+    res.send({
+        status: "success",
+        products
+    });
+});
+
+
+// ==================== ADD PRODUCT ====================
+app.post("/product", (req, res) => {
+    const productBody = req.body;
+
+    if (
+        !productBody?.title ||
+        !productBody?.price ||
+        !productBody?.description ||
+        !productBody?.image
+    ) {
+        res.status(400).send({
+            status: "error",
+            message: "Required Parameter Missing"
+        });
+        return;
+    }
+
+    const newProduct = {
+        id: new Date().getTime(),
+        title: productBody.title,
+        price: productBody.price,
+        description: productBody.description,
+        image: productBody.image
+    };
+
+    products.push(newProduct);
+
+    console.log("Product Added:", newProduct);
+
+    res.status(201).send({
+        status: "success",
+        message: "Product Added Successfully",
+        product: newProduct
+    });
+});
+
+
+// ==================== UPDATE PRODUCT ====================
+app.put("/product/:id", (req, res) => {
+    const productId = req.params.id;
+
+    let targetedProductId = null;
+
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].id == productId) {
+            targetedProductId = i;
+            break;
+        }
+    }
+
+    if (targetedProductId === null) {
+        res.status(404).send({
+            status: "error",
+            message: `Product Not Found with id ${productId}`
+        });
+        return;
+    }
+
+    const productBody = req.body;
+
+    if (
+        !productBody?.title ||
+        !productBody?.price ||
+        !productBody?.description ||
+        !productBody?.image
+    ) {
+        res.status(400).send({
+            status: "error",
+            message: "Required Parameter Missing"
+        });
+        return;
+    }
+
+    // Update product
+    products[targetedProductId].title = productBody.title;
+    products[targetedProductId].price = productBody.price;
+    products[targetedProductId].description = productBody.description;
+    products[targetedProductId].image = productBody.image;
+
+    console.log("Product Updated:", products[targetedProductId]);
+
+    res.status(200).send({
+        status: "success",
+        message: "Product Updated Successfully",
+        product: products[targetedProductId]
+    });
+});
+
+
+// ==================== DELETE PRODUCT ====================
+app.delete("/product/:id", (req, res) => {
+    const productId = req.params.id;
+
+    const productExists = products.some(
+        (eachProduct) => eachProduct.id == productId
+    );
+
+    if (!productExists) {
+        res.status(404).send({
+            status: "error",
+            message: `Product Not Found with id ${productId}`
+        });
+        return;
+    }
+
+    products = products.filter(
+        (eachProduct) => eachProduct.id != productId
+    );
+
+    res.status(200).send({
+        status: "success",
+        message: "Product Deleted Successfully"
+    });
+});
 
 
 // ==================== STATIC REACT BUILD ====================
 const __dirname = path.resolve();
-const __frontend = path.join(__dirname, "web", "build");
+const __frontend = path.join(__dirname, "./web/build");
 
-app.use(express.static(__frontend));
-app.get(/^(?!\/((product|products))).*/, (req, res) => {
-    res.sendFile(path.join(__frontend, "index.html"));
-});
+app.use("/", express.static(__frontend));
+app.use("/*splat", express.static(__frontend));
 
 
 // ==================== SERVER ====================
