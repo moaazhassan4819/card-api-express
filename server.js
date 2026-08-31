@@ -10,9 +10,10 @@ let products = []; // TODO: Replace with Database
 app.use(cors());
 app.use(express.json());
 
+// const apiRouter = express.Router();
 
 // ==================== GET ALL PRODUCTS ====================
-app.get("/products", (req, res) => {
+app.get("/api/products", (req, res) => {
     res.send({
         status: "success",
         products
@@ -58,7 +59,7 @@ app.post("/product", (req, res) => {
 
 
 // ==================== UPDATE PRODUCT ====================
-app.put("/product/:id", (req, res) => {
+app.put("/api/product/:id", (req, res) => {
     const productId = req.params.id;
 
     let targetedProductId = null;
@@ -110,7 +111,7 @@ app.put("/product/:id", (req, res) => {
 
 
 // ==================== DELETE PRODUCT ====================
-app.delete("/product/:id", (req, res) => {
+app.delete("/api/product/:id", (req, res) => {
     const productId = req.params.id;
 
     const productExists = products.some(
@@ -135,6 +136,7 @@ app.delete("/product/:id", (req, res) => {
     });
 });
 
+// app.use("/api", apiRouter);
 
 // ==================== STATIC REACT BUILD ====================
 const __dirname = path.resolve();
