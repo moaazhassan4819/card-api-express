@@ -5,12 +5,10 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js",
-    "build": "npm --prefix web run build",
-    "dev": "npm run build && node --watch server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
