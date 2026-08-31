@@ -139,11 +139,11 @@ app.delete("/api/product/:id", (req, res) => {
 // app.use("/api", apiRouter);
 
 // ==================== STATIC REACT BUILD ====================
-const __dirname = path.resolve(); //C:\Users\Moaaz\Desktop\card-api
+const __dirname = path.resolve();
 const __frontend = path.join(__dirname, "./web/build");
 
-app.use("/", express.static(__frontend));
-app.use("/*splat", express.static(__frontend));
+//app.use("/", express.static(__frontend));
+//app.use("/*splat", express.static(__frontend));
 
 
 // ==================== SERVER ====================
