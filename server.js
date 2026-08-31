@@ -22,7 +22,7 @@ app.get("/api/products", (req, res) => {
 
 
 // ==================== ADD PRODUCT ====================
-app.post("/product", (req, res) => {
+app.post("/api/product", (req, res) => {
     const productBody = req.body;
 
     if (
@@ -139,7 +139,7 @@ app.delete("/api/product/:id", (req, res) => {
 // app.use("/api", apiRouter);
 
 // ==================== STATIC REACT BUILD ====================
-const __dirname = path.resolve();
+const __dirname = path.resolve(); //C:\Users\Moaaz\Desktop\card-api
 const __frontend = path.join(__dirname, "./web/build");
 
 app.use("/", express.static(__frontend));
